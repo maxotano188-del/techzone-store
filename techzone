@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechZone Store</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white}
+header{background:#020617;padding:20px;text-align:center}
+nav a{color:white;margin:0 15px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{display:none;padding:40px;text-align:center}
+.active{display:block}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:30px}
+.card{background:#1e293b;padding:20px;border-radius:10px}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+button{padding:10px 20px;margin-top:10px;border:none;border-radius:5px;background:#38bdf8;color:black;font-weight:bold;cursor:pointer}
+button:hover{background:#0ea5e9}
+select,input{padding:8px;margin:10px;width:80%}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TechZone Store</h1>
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('products')">Products</a>
+</nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+<h2>Welcome to TechZone</h2>
+<p>Your best online technology store.</p>
+
+<div style="margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;">
+<img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db" style="width:100%;height:250px;object-fit:cover;border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" style="width:100%;height:250px;object-fit:cover;border-radius:15px;">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" style="width:100%;height:250px;object-fit:cover;border-radius:15px;">
+</div>
+
+<h3 style="margin-top:40px;">Why Choose Us?</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-top:20px;">
+<div class="card"><h4>🚀 Fast Shipping</h4><p>We deliver your products quickly and safely to your home.</p></div>
+<div class="card"><h4>💰 Best Prices</h4><p>Competitive prices on consoles, smartphones and accessories.</p></div>
+<div class="card"><h4>🔒 Secure Payments</h4><p>Safe checkout with Credit Card or PayPal options.</p></div>
+</div>
+
+<h3 style="margin-top:40px;">About Us</h3>
+<p>TechZone is a modern technology store dedicated to bringing you the latest gaming consoles, smartphones, laptops and accessories. Our mission is to provide high-quality products with excellent customer service.</p>
+
+<h3>Contact</h3>
+<p>Email: techzone@email.com</p>
+<p>Phone: +1 809-000-0000</p>
+<p>Location: Santo Domingo, Dominican Republic</p>
+
+<div style="margin-top:40px;padding:20px;background:#1e293b;border-radius:15px;">
+<h3>🔥 Special Offer</h3>
+<p>Get up to 20% OFF on selected gaming accessories this week!</p>
+<button onclick="showSection('products')">Shop Now</button>
+</div>
+</section>
+
+<!-- PRODUCTS LIST -->
+<section id="products">
+<h2>Our Products</h2>
+<div class="products">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1621259182978-fbf93132d53d" alt="Xbox">
+<h3>Xbox Series X & S</h3>
+<button onclick="openProduct('xbox')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e" alt="PlayStation">
+<h3>PlayStation 5 & 4</h3>
+<button onclick="openProduct('playstation')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="iPhone">
+<h3>iPhone 15 Pro</h3>
+<button onclick="openProduct('iphone')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf" alt="Samsung">
+<h3>Samsung Galaxy S23</h3>
+<button onclick="openProduct('samsung')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Laptop">
+<h3>Gaming Laptop</h3>
+<button onclick="openProduct('laptop')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0" alt="iPad">
+<h3>iPad Tablet</h3>
+<button onclick="openProduct('ipad')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+<h3>Wireless Headphones</h3>
+<button onclick="openProduct('headphones')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1595225476474-87563907a212" alt="Keyboard">
+<h3>Mechanical Keyboard</h3>
+<button onclick="openProduct('keyboard')">View Product</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7" alt="Mouse">
+<h3>Gaming Mouse</h3>
+<button onclick="openProduct('mouse')">View Product</button>
+</div>
+
+</div>
+</section>
+
+<!-- PRODUCT DETAIL PAGE -->
+<section id="productPage">
+<h2 id="productTitle"></h2>
+<p id="productDescription"></p>
+<ul id="productSpecs" style="list-style:none;padding:0;margin-top:15px;"></ul>
+<h3 id="productPrice"></h3>
+
+<select id="consoleOption" style="display:none" onchange="updateConsolePrice()">
+<option value="">Choose Version</option>
+<option value="299">Xbox Series S - $299</option>
+<option value="499">Xbox Series X - $499</option>
+<option value="199">PlayStation 4 - $199</option>
+<option value="499">PlayStation 5 - $499</option>
+</select>
+
+<br>
+<button onclick="goToCheckout()">Buy Now</button>
+<button onclick="showSection('products')">Back</button>
+
+<hr style="margin:40px 0;border:1px solid #334155;">
+
+<h3>Customer Reviews</h3>
+<div id="reviews" style="margin-bottom:20px;"></div>
+
+<textarea id="reviewText" placeholder="Write your review..." style="width:80%;height:80px;padding:10px;border-radius:8px;"></textarea><br>
+<button onclick="addReview()">Submit Review</button>
+</section>
+
+<!-- CHECKOUT -->
+<section id="checkout">
+<h2>Checkout</h2>
+<p id="checkoutProduct"></p>
+<h3 id="checkoutTotal"></h3>
+
+<input type="text" placeholder="Full Name"><br>
+<input type="text" placeholder="Address"><br>
+
+<h3>Payment Method</h3>
+
+<div style="margin-top:20px;">
+<button style="background:#ffc439;" onclick="selectPayment('PayPal')">PayPal</button>
+<button style="background:#2563eb;color:white;" onclick="selectPayment('Credit Card')">Credit Card</button>
+</div>
+
+<p id="selectedPayment" style="margin-top:15px;font-weight:bold;"></p>
+
+<br>
+<button onclick="completePurchase()">Confirm Purchase</button>
+</section>
+
+<script>
+function showSection(id){
+document.querySelectorAll('section').forEach(sec=>sec.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+let currentProduct="";
+let currentPrice=0;
+let reviewsData={};
+
+function openProduct(product){
+showSection('productPage');
+currentProduct=product;
+document.getElementById('consoleOption').style.display='none';
+document.getElementById('productSpecs').innerHTML='';
+loadReviews();
+
+if(product==='xbox'){
+document.getElementById('productTitle').innerText='Xbox Series X & S';
+document.getElementById('productDescription').innerText='Next-gen Xbox consoles with powerful performance and 4K gaming.';
+document.getElementById('productSpecs').innerHTML='<li>• 4K Resolution</li><li>• 1TB Storage</li><li>• Ray Tracing Support</li>';
+document.getElementById('productPrice').innerText='Select version below';
+document.getElementById('consoleOption').style.display='block';
+}
+else if(product==='playstation'){
+document.getElementById('productTitle').innerText='PlayStation 5 & 4';
+document.getElementById('productDescription').innerText='Experience immersive gaming with ultra-fast loading and stunning graphics.';
+document.getElementById('productSpecs').innerHTML='<li>• 4K Gaming</li><li>• SSD Storage</li><li>• DualSense Controller</li>';
+document.getElementById('productPrice').innerText='Select version below';
+document.getElementById('consoleOption').style.display='block';
+}
+else{
+const prices={iphone:999,samsung:899,laptop:1200,ipad:699,headphones:199,keyboard:129,mouse:79};
+const specs={
+iphone:['• 6.7-inch Display','• A17 Chip','• 48MP Camera'],
+samsung:['• AMOLED Display','• Snapdragon Processor','• 50MP Camera'],
+laptop:['• RTX Graphics','• 16GB RAM','• 1TB SSD'],
+ipad:['• 10.9-inch Display','• 256GB Storage','• WiFi 6'],
+headphones:['• Noise Cancelling','• Bluetooth 5.0','• 20h Battery'],
+keyboard:['• RGB Lighting','• Mechanical Switches','• USB-C'],
+mouse:['• 16000 DPI','• RGB Lights','• Ergonomic Design']
+};
+
+document.getElementById('productTitle').innerText=product.charAt(0).toUpperCase()+product.slice(1);
+document.getElementById('productDescription').innerText='High quality technology product with great performance and durability.';
+currentPrice=prices[product];
+document.getElementById('productPrice').innerText='$'+currentPrice;
+document.getElementById('productSpecs').innerHTML=specs[product].map(s=>'<li>'+s+'</li>').join('');
+}
+}
+
+function addReview(){
+let text=document.getElementById('reviewText').value;
+if(!text) return;
+if(!reviewsData[currentProduct]) reviewsData[currentProduct]=[];
+reviewsData[currentProduct].push(text);
+document.getElementById('reviewText').value='';
+loadReviews();
+}
+
+function loadReviews(){
+let container=document.getElementById('reviews');
+container.innerHTML='';
+let productReviews=reviewsData[currentProduct]||[];
+if(productReviews.length===0){
+container.innerHTML='<p>No reviews yet.</p>';
+return;
+}
+productReviews.forEach(r=>{
+container.innerHTML+=`<div style="background:#1e293b;padding:10px;border-radius:8px;margin:10px auto;width:80%;">⭐ ${r}</div>`;
+});
+}
+
+function goToCheckout(){
+document.getElementById('checkoutProduct').innerText='Product: '+document.getElementById('productTitle').innerText;
+document.getElementById('checkoutTotal').innerText='Total: $'+currentPrice;
+document.getElementById('selectedPayment').innerText='';
+showSection('checkout');
+}
+
+let selectedPaymentMethod='';
+
+function selectPayment(method){
+selectedPaymentMethod=method;
+document.getElementById('selectedPayment').innerText='Selected Payment: '+method;
+}
+
+function completePurchase(){
+if(!selectedPaymentMethod){
+alert('Please select a payment method.');
+return;
+}
+alert('Purchase Completed using '+selectedPaymentMethod+'!');
+}
+</script>
+
+</body>
+</html>
